@@ -1,3 +1,5 @@
+" NOTE: 
+" --> if you want to disable the ai completion, type ':CocCommand github-copilot.disable'
 " ============================
 set nocompatible          " Use Vim defaults, not old Vi behavior
 syntax on                 " Enable syntax highlighting
@@ -10,6 +12,10 @@ set tabstop=4             " A tab character looks like 4 spaces
 set shiftwidth=4          " Indent by 4 spaces when using >> or <<
 set expandtab             " Convert tabs to spaces
 set autoindent            " Copy indent from current line when starting a new one
+
+" NOTE: indent coloriser
+let g:indent_guides_enable_on_vim_startup = 1
+
 
 " ============================
 " SEARCH
@@ -63,6 +69,15 @@ call plug#begin()
 
     " List your plugins here
 
+    " Splash screen of vim
+    Plug 'mhinz/vim-startify'
+
+
+
+    " bottom Airline
+    Plug 'vim-airline/vim-airline'
+    Plug 'vim-airline/vim-airline-themes'
+
     " vscode like style : autocomplete, lsp...
     Plug 'neoclide/coc.nvim', { 'branch': 'release' }
 
@@ -71,7 +86,30 @@ call plug#begin()
 
     " side explorer
     Plug 'preservim/nerdtree', { 'on': 'NERDTreeToggle' }
+
+    " NOTE: trying to install dracula theme
+    Plug 'dracula/vim'
    
+    " File fuzzer
+    Plug 'junegunn/fzf', { 'do': { -> fzf#install() } }
+    Plug 'junegunn/fzf.vim'
+
+    " File Explorer, NOTE: you have to change its binding keys!!!!
+    Plug 'preservim/nerdtree'
+    
+    " Papper colorscheme
+    Plug 'NLKNguyen/papercolor-theme'
+
+    " Code indent spacer
+    Plug 'nathanaelkane/vim-indent-guides'
+    
+    " Colorscheme : Tokyonight
+    Plug 'ghifarit53/tokyonight-vim'
+
+    " Color schemes
+    " NOTE: if want to use, type : ":Colors" and wait for the popup to show
+
+
 call plug#end()
 
 
@@ -110,3 +148,8 @@ set laststatus=2
     nmap <silent> gi <Plug>(coc-implementation)
     nmap <silent> gr <Plug>(coc-references)
     nmap <leader>rn <Plug>(coc-rename)
+
+" ---------- configure github copilot vim plugin's keybindings -------
+
+imap <silent><script><expr> <C-y> copilot#Accept("\<CR>")
+let g:copilot_no_tab_map = v:true
